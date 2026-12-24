@@ -53,6 +53,22 @@ main{max-width:960px;margin:0 auto;padding:24px 16px 8px}
 .aviso{background:#fff8e1;border-left:5px solid var(--ouro);padding:14px 16px;border-radius:10px;font-size:.88rem;margin:24px 0}
 footer{text-align:center;font-size:.82rem;color:#666;padding:18px 16px 30px}
 footer a{color:#444}
+.destaques{margin-bottom:36px}
+.destaques h2,.titulo-lojas{font-size:clamp(1.4rem,4.5vw,1.8rem);line-height:1.2}
+.destaques .sub{color:#444;margin-top:4px}
+.destaques .nota{font-size:.85rem;color:#555;margin:6px 0 14px}
+.ofertas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:940px){.ofertas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.oferta{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.arte{height:128px;display:flex;align-items:center;justify-content:center}
+.corpo{padding:14px;display:flex;flex-direction:column;gap:8px;flex-grow:1}
+.corpo h3{font-size:1.02rem;line-height:1.25}
+.corpo p{font-size:.86rem;line-height:1.4;color:#444}
+.valor{margin-top:auto}
+.valor b{display:block;font-size:1.4rem;line-height:1.15}
+.valor small{display:block;font-size:.8rem;color:#444;margin-top:4px}
+.corpo .btn{font-size:1rem;padding:12px 6px}
+.titulo-lojas{text-align:center}
 </style>
 </head>
 <body>
@@ -62,6 +78,13 @@ footer a{color:#444}
   <div class="slogan">Suas lojas favoritas em um só lugar!</div>
 </header>
 <main>
+  <section class="destaques" aria-labelledby="t-ofertas">
+    <h2 id="t-ofertas">Achadinhos que valem a olhada</h2>
+    <p class="sub">Produtos com nota 4,8 ou mais, escolhidos um a um para a casa, a viagem e o cuidado pessoal.</p>
+    <p class="nota"><strong>Publicidade:</strong> links de afiliado. <span id="visto"></span> Desenhos ilustrativos: veja as fotos na loja.</p>
+    <div class="ofertas" id="ofertas"></div>
+  </section>
+  <h2 class="titulo-lojas">Prefere ir direto à loja?</h2>
   <p class="intro">Escolha sua loja, toque no botão e aproveite as ofertas selecionadas. 🛒🇧🇷</p>
   <section class="grid" id="lojas" aria-label="Lojas parceiras"></section>
   <noscript><p class="intro">Ative o JavaScript para ver as lojas.</p></noscript>
@@ -79,6 +102,42 @@ footer a{color:#444}
   Achadinhos e Ofertas Brasil © 2026 · <a href="/privacidade.html">Política de Privacidade</a>
 </footer>
 <script>
+/* ===== Ofertas em destaque. Ao rever os preços, atualize VISTO (AAAA-MM-DD). Depois de 3 dias sem revisão, o preço some sozinho. ===== */
+var VISTO='2026-12-23';
+var OFERTAS=[
+  {n:"Escova secadora Britânia BEC07R",d:"Seca e modela na mesma passada. Bivolt, 1300 W.",p:"R$ 109,35",c:"Mercado Livre",r:"4,8",q:"110 mil",bg:"#ffd9d2",l:"https://meli.la/31dPnQp",
+   s:["M8 40h46v12h-46z","M54 28h46q10 0 10 18t-10 18h-46z","M62 18h5v10h-5zM75 18h5v10h-5zM88 18h5v10h-5zM62 64h5v10h-5zM75 64h5v10h-5zM88 64h5v10h-5z"]},
+  {n:"Kit 20 potes 500 ml Ponte Lar",d:"Para organizar a geladeira e separar as porções da semana.",p:"R$ 31,92",c:"No Pix, Mercado Livre",r:"4,8",q:"28 mil",bg:"#cfe6f5",l:"https://meli.la/1B5ZmW2",
+   s:["M14 50h92v4h-92zM14 82h92v4h-92z","M25 31h30l-3 19h-24zM65 31h30l-3 19h-24zM45 63h30l-3 19h-24z","M22 24h36v7h-36zM62 24h36v7h-36zM42 56h36v7h-36z"]},
+  {n:"Caixa térmica Termolar 20 L",d:"Para levar bebidas e lanches à praia, ao parque ou ao churrasco.",p:"R$ 59,99",c:"No Pix, Mercado Livre",r:"4,8",q:"9,7 mil",bg:"#ffd34d",l:"https://meli.la/1Wy7TtR",
+   s:["M34 8h52v24h-7v-17h-38v17h-7z","M26 40h68v42h-68z","M22 26h76v14h-76z"]},
+  {n:"Organizador de mala, 7 peças",d:"Separa as roupas e facilita achar tudo na viagem. Confira o prazo.",p:"R$ 29,99",c:"No Pix, Mercado Livre",r:"4,8",q:"5,8 mil",bg:"#e4e4e4",l:"https://meli.la/2XRd8xG",
+   s:["M28 26h18v8h-18zM76 14h16v8h-16z","M16 34h42v46h-42zM64 48h40v32h-40z","M22 44h30v5h-30zM70 57h28v4h-28zM64 22h40v20h-40z"]},
+  {n:"Cicaplast Baume B5+ La Roche-Posay 40 ml",d:"Creme para pele sensível e ressecada.",p:"R$ 87,44",c:"No Pix, Magalu",r:"4,9",q:"372",bg:"#cfe6f5",l:"https://www.magazinevoce.com.br/magazineofertasbr2026/creme-multirreparador-calmante-pele-sensivel-e-irritada-la-roche-posay-cicaplast-baume-b5/p/gaa673097f/pf/hdcd/",
+   s:["M50 74h20v12h-20z","M42 6h36l-6 66h-24z","M52 24h16v12h-16z"]},
+  {n:"Kit 5 esmaltes Bella Brazil efeito gel",d:"Acabamento de gel sem precisar de cabine. Você escolhe as cores.",p:"R$ 40,90",c:"Shopee",r:"4,9",q:"6,1 mil",bg:"#ffd9d2",l:"https://s.shopee.com.br/BWNYnKOqP",
+   s:["M23 14h10v32h-10zM55 14h10v32h-10zM87 14h10v32h-10z","M55 46h10q8 6 8 16v22h-26v-22q0-10 8-16z","M23 46h10q8 6 8 16v22h-26v-22q0-10 8-16zM87 46h10q8 6 8 16v22h-26v-22q0-10 8-16z"]},
+  {n:"Liquidificador Electrolux EBL1000 1000 W",d:"Cinco velocidades. Escolha 110 V ou 220 V antes de comprar.",p:"R$ 139,00",c:"No Pix, Magalu",r:"4,8",q:"2,1 mil",bg:"#e4e4e4",l:"https://www.magazinevoce.com.br/magazineofertasbr2026/liquidificador-electrolux-ebl1000-5-velocidades-1000w-cinza-4610avbr402/p/240468100/",
+   s:["M38 4h40v7h-40zM42 62h34l6 24h-46z","M40 13h36l-4 47h-28zM80 18h12v30h-15l1-6h8v-18h-7z","M59 68a6 6 0 1 0 .1 0z"]},
+  {n:"Kit colcha casal box com 2 fronhas",d:"Renova o quarto gastando pouco. Várias estampas para escolher.",p:"A partir de R$ 49,99",c:"Shopee",r:"4,8",q:"1,1 mil",bg:"#ffd34d",l:"https://s.shopee.com.br/8poMRDLEy1",
+   s:["M14 20h6v62h-6zM100 20h6v62h-6zM20 24h80v10h-80z","M24 38h34v14h-34zM62 38h34v14h-34z","M20 54h80v24q-5 5-10 0-5 5-10 0-5 5-10 0-5 5-10 0-5 5-10 0-5 5-10 0-5 5-10 0-5 5-10 0z"]},
+  {n:"Protetor facial Anthelios Ultra Cover FPS 60",d:"Com cor e toque seco. Confira o seu tom antes de comprar.",p:"R$ 84,14",c:"No Pix, Magalu",r:"4,9",q:"410",bg:"#ffd34d",l:"https://www.magazinevoce.com.br/magazineofertasbr2026/protetor-solar-facial-com-cor-alta-cobertura-e-toque-seco-fps-60-la-roche-posay-anthelios-ultra-cover/p/bd46k93jdh/pf/psfc/",
+   s:["M36 72h20v14h-20z","M28 14h36l-6 56h-24z","M38 30h16v12h-16zM90 18a13 13 0 1 0 .1 0zM88 4h4v9h-4zM88 49h4v9h-4zM67 29h8v4h-8zM105 29h8v4h-8z"]},
+  {n:"Porta-tempero giratório, 6 potes de vidro",d:"Tudo à mão e girando na bancada. Há versões com 9 e 12 potes.",p:"R$ 28,99",c:"Mais frete, Shopee",r:"4,9",q:"7,7 mil",bg:"#ffd34d",l:"https://s.shopee.com.br/8VBVU813h3",
+   s:["M32 6h56v7h-56zM52 13h16v64h-16zM28 77h64v8h-64z","M26 18h24v15h-24zM26 38h24v15h-24zM26 58h24v15h-24zM70 18h24v15h-24zM70 38h24v15h-24zM70 58h24v15h-24z","M20 18h6v15h-6zM20 38h6v15h-6zM20 58h6v15h-6zM94 18h6v15h-6zM94 38h6v15h-6zM94 58h6v15h-6z"]}
+];
+(function(){
+  var box=document.getElementById('ofertas'),nota=document.getElementById('visto');
+  var ok=(Date.now()-new Date(VISTO+'T12:00:00-03:00').getTime())<3*864e5;
+  nota.textContent=ok?'Preços vistos em '+VISTO.split('-').reverse().join('/')+'. Podem mudar a qualquer momento.':'Os preços mudam todos os dias: confira o valor de hoje na loja.';
+  OFERTAS.forEach(function(o){
+    var a=document.createElement('article');a.className='oferta';
+    a.innerHTML='<div class="arte" style="background:'+o.bg+'"><svg viewBox="0 0 120 90" width="150" height="112" aria-hidden="true"><path d="'+o.s[0]+'" fill="#1d1d1d"/><path d="'+o.s[1]+'" fill="#fff"/><path d="'+o.s[2]+'" fill="#d32f2f"/></svg></div>'+
+      '<div class="corpo"><h3>'+o.n+'</h3><p>'+o.d+'</p><div class="valor"><b>'+(ok?o.p:'Veja o preço de hoje')+'</b><small>'+o.c+'</small><small><strong>Nota '+o.r+'</strong> · '+o.q+' avaliações</small></div>'+
+      '<a class="btn" href="'+o.l+'" target="_blank" rel="sponsored noopener" data-oferta="'+o.n+'" aria-label="Ver oferta: '+o.n+'">Ver oferta</a></div>';
+    box.appendChild(a);
+  });
+})();
 /* ===== Para adicionar uma loja: copie um bloco, preencha e mude status para "aprovada".
    Só aparecem lojas com status "aprovada" e link verificado. O endereço da página não muda. ===== */
 var LOJAS = [
