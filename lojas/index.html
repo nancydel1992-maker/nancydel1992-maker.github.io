@@ -128,12 +128,12 @@ var OFERTAS=[
 ];
 (function(){
   var box=document.getElementById('ofertas'),nota=document.getElementById('visto');
-  var ok=(Date.now()-new Date(VISTO+'T12:00:00-03:00').getTime())<3*864e5;
+  var ok=false /* precos fixos desativados em 24/12/2026 */;
   nota.textContent=ok?'Preços vistos em '+VISTO.split('-').reverse().join('/')+'. Podem mudar a qualquer momento.':'Os preços mudam todos os dias: confira o valor de hoje na loja.';
   OFERTAS.forEach(function(o){
     var a=document.createElement('article');a.className='oferta';
     a.innerHTML='<div class="arte" style="background:'+o.bg+'"><svg viewBox="0 0 120 90" width="150" height="112" aria-hidden="true"><path d="'+o.s[0]+'" fill="#1d1d1d"/><path d="'+o.s[1]+'" fill="#fff"/><path d="'+o.s[2]+'" fill="#d32f2f"/></svg></div>'+
-      '<div class="corpo"><h3>'+o.n+'</h3><p>'+o.d+'</p><div class="valor"><b>'+(ok?o.p:'Veja o preço de hoje')+'</b><small>'+o.c+'</small><small><strong>Nota '+o.r+'</strong> · '+o.q+' avaliações</small></div>'+
+      '<div class="corpo"><h3>'+o.n+'</h3><p>'+o.d+'</p><div class="valor"><b>'+(ok?o.p:'Veja o preço de hoje')+'</b><small>'+(ok?o.c:o.c.split(', ').pop())+'</small><small><strong>Nota '+o.r+'</strong> · '+o.q+' avaliações</small></div>'+
       '<a class="btn" href="'+o.l+'" target="_blank" rel="sponsored noopener" data-oferta="'+o.n+'" aria-label="Ver oferta: '+o.n+'">Ver oferta</a></div>';
     box.appendChild(a);
   });
