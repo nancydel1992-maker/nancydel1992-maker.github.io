@@ -81,7 +81,7 @@ footer a{color:#444}
   <section class="destaques" aria-labelledby="t-ofertas">
     <h2 id="t-ofertas">Achadinhos que valem a olhada</h2>
     <p class="sub">Produtos com nota 4,8 ou mais, escolhidos um a um para a casa, a viagem e o cuidado pessoal.</p>
-    <p class="nota"><strong>Publicidade:</strong> links de afiliado. <span id="visto"></span> Desenhos ilustrativos: veja as fotos na loja.</p>
+    <p class="nota"><strong>Publicidade:</strong> links de afiliado. <span id="visto"></span> Fotos dos programas de afiliados das lojas; cores e estampas podem variar.</p>
     <div class="ofertas" id="ofertas"></div>
   </section>
   <h2 class="titulo-lojas">Prefere ir direto à loja?</h2>
@@ -105,6 +105,20 @@ footer a{color:#444}
 /* ===== Ofertas em destaque. Ao rever os preços, atualize VISTO (AAAA-MM-DD). Depois de 3 dias sem revisão, o preço some sozinho. ===== */
 var VISTO='2026-12-23';
 var OFERTAS=[
+  {n:"Ventilador Mondial 30 cm VSP-30-B",d:"De mesa, para o quarto ou a sala. Confira a voltagem antes de comprar.",p:"",c:"Shopee",r:"4,9",q:"76,9 mil",bg:"#fff",l:"https://s.shopee.com.br/9fNUtRKywI",i:"https://down-bs-br.img.susercontent.com/br-11134207-820lg-mralqrfevhfp9f.webp"},
+  {n:"Kit 2 óleos Elseve L'Oréal Paris 100 ml",d:"Óleo Extraordinário para nutrição e controle do frizz. São dois frascos.",p:"",c:"Shopee",r:"5,0",q:"29,4 mil",bg:"#fff",l:"https://s.shopee.com.br/3VmrYRVZkX",i:"https://down-bs-br.img.susercontent.com/br-11134207-820ly-mw64h30g6cchb9.webp"},
+  {n:"Caixa térmica Termolar SUV 20 L azul",d:"Cabe até 26 latas de 350 ml. Para a praia, o parque ou o churrasco.",p:"",c:"Shopee",r:"4,8",q:"692",bg:"#fff",l:"https://s.shopee.com.br/1qedZ7mmbr",i:"https://down-bs-br.img.susercontent.com/sg-11134201-8258e-mx42civddtlr71.webp"},
+  {n:"Máquina de cortar cabelo sem fio com visor LCD",d:"Corpo transparente. A cor enviada é aleatória.",p:"",c:"AliExpress",r:"4,8",q:"4,5 mil",bg:"#fff",l:"https://s.click.aliexpress.com/e/_c4e2N5uQ",i:"https://ae-pic-a1.aliexpress-media.com/kf/A610f6343057e40dcbd24a940377df1b6l.png"},
+  {n:"Protetor solar L'Oréal Paris FPS 70 com cor",d:"Efeito make-up, 30 g. Confira o seu tom antes de comprar.",p:"",c:"Shopee",r:"4,9",q:"12,3 mil",bg:"#fff",l:"https://s.shopee.com.br/9pgv5kKLbL",i:"https://down-bs-br.img.susercontent.com/br-11134207-820l6-mpjgwmltkzy87b.webp"},
+  {n:"Kit 5 esmaltes Bella Brazil efeito gel",d:"Acabamento de gel sem precisar de cabine. Você escolhe as cores.",p:"",c:"Shopee",r:"4,9",q:"6,1 mil",bg:"#fff",l:"https://s.shopee.com.br/BWNYnKOqP",i:"https://down-bs-br.img.susercontent.com/br-11134207-820lu-msa7zgb1ophg0b.webp"},
+  {n:"Kit 5 potes de vidro com tampa de bambu",d:"Para guardar mantimentos, em cinco tamanhos. Escolha o kit de 5.",p:"",c:"Shopee",r:"4,8",q:"13,4 mil",bg:"#fff",l:"https://s.shopee.com.br/qm6NCsbrc",i:"https://down-bs-br.img.susercontent.com/br-11134207-820ld-mso4uf7pu0p11c.webp"},
+  {n:"Kit colcha casal box com 2 fronhas",d:"Renova o quarto gastando pouco. Várias estampas para escolher.",p:"",c:"Shopee",r:"4,8",q:"1,1 mil",bg:"#fff",l:"https://s.shopee.com.br/8poMRDLEy1",i:"https://down-bs-br.img.susercontent.com/br-11134201-820l7-mx1mklu5bpqa0c.webp"},
+  {n:"Necessaire feminina de grande capacidade",d:"Espaço para maquiagem e itens de viagem. Escolha a cor na loja.",p:"",c:"AliExpress",r:"4,9",q:"3,6 mil",bg:"#fff",l:"https://s.click.aliexpress.com/e/_c3aYMaWQ",i:"https://ae-pic-a1.aliexpress-media.com/kf/A6989c68c6db24f95b12db41eccc419f9f.png"},
+  {n:"Protetor de colchão impermeável",d:"Tecido jacquard, do berço ao super king. Escolha o tamanho.",p:"",c:"Shopee",r:"4,9",q:"81,9 mil",bg:"#fff",l:"https://s.shopee.com.br/3g6HkkUwPa",i:"https://down-bs-br.img.susercontent.com/br-11134207-7r98o-luid8vxkfyqca0.webp"}
+];
+OFERTAS.forEach(function(o){o.s=o.s||["M30 32h60v50h-60z","M46 20h28v12h-28z","M50 48h20v18h-20z"];});
+/* Selecao anterior, guardada para restaurar quando houver fotos autorizadas (24/12/2026). */
+var OFERTAS_ANTERIORES=[
   {n:"Escova secadora Britânia BEC07R",d:"Seca e modela na mesma passada. Bivolt, 1300 W.",p:"R$ 109,35",c:"Mercado Livre",r:"4,8",q:"110 mil",bg:"#ffd9d2",l:"https://meli.la/321176W",
    s:["M8 40h46v12h-46z","M54 28h46q10 0 10 18t-10 18h-46z","M62 18h5v10h-5zM75 18h5v10h-5zM88 18h5v10h-5zM62 64h5v10h-5zM75 64h5v10h-5zM88 64h5v10h-5z"]},
   {n:"Kit 20 potes 500 ml Ponte Lar",d:"Para organizar a geladeira e separar as porções da semana.",p:"R$ 31,92",c:"No Pix, Mercado Livre",r:"4,8",q:"28 mil",bg:"#cfe6f5",l:"https://meli.la/2DYKR7h",
