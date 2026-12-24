@@ -60,7 +60,7 @@ footer a{color:#444}
 .ofertas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 @media(max-width:940px){.ofertas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .oferta{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.07)}
-.arte{height:128px;display:flex;align-items:center;justify-content:center}
+.arte img{width:100%;height:100%;object-fit:contain;display:block}.arte svg{width:80%;height:auto}.arte{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
 .corpo{padding:14px;display:flex;flex-direction:column;gap:8px;flex-grow:1}
 .corpo h3{font-size:1.02rem;line-height:1.25}
 .corpo p{font-size:.86rem;line-height:1.4;color:#444}
@@ -115,11 +115,11 @@ var OFERTAS=[
    s:["M28 26h18v8h-18zM76 14h16v8h-16z","M16 34h42v46h-42zM64 48h40v32h-40z","M22 44h30v5h-30zM70 57h28v4h-28zM64 22h40v20h-40z"]},
   {n:"Cicaplast Baume B5+ La Roche-Posay 40 ml",d:"Creme para pele sensível e ressecada.",p:"R$ 87,44",c:"No Pix, Magalu",r:"4,9",q:"372",bg:"#cfe6f5",l:"https://www.magazinevoce.com.br/magazineofertasbr2026/creme-multirreparador-calmante-pele-sensivel-e-irritada-la-roche-posay-cicaplast-baume-b5/p/gaa673097f/pf/hdcd/",
    s:["M50 74h20v12h-20z","M42 6h36l-6 66h-24z","M52 24h16v12h-16z"]},
-  {n:"Kit 5 esmaltes Bella Brazil efeito gel",d:"Acabamento de gel sem precisar de cabine. Você escolhe as cores.",p:"R$ 40,90",c:"Shopee",r:"4,9",q:"6,1 mil",bg:"#ffd9d2",l:"https://s.shopee.com.br/BWNYnKOqP",
+  {n:"Kit 5 esmaltes Bella Brazil efeito gel",d:"Acabamento de gel sem precisar de cabine. Você escolhe as cores.",p:"R$ 40,90",c:"Shopee",r:"4,9",q:"6,1 mil",bg:"#ffd9d2",l:"https://s.shopee.com.br/BWNYnKOqP",i:"https://down-bs-br.img.susercontent.com/br-11134207-820lu-msa7zgb1ophg0b.webp",
    s:["M23 14h10v32h-10zM55 14h10v32h-10zM87 14h10v32h-10z","M55 46h10q8 6 8 16v22h-26v-22q0-10 8-16z","M23 46h10q8 6 8 16v22h-26v-22q0-10 8-16zM87 46h10q8 6 8 16v22h-26v-22q0-10 8-16z"]},
   {n:"Liquidificador Electrolux EBL1000 1000 W",d:"Cinco velocidades. Escolha 110 V ou 220 V antes de comprar.",p:"R$ 139,00",c:"No Pix, Magalu",r:"4,8",q:"2,1 mil",bg:"#e4e4e4",l:"https://www.magazinevoce.com.br/magazineofertasbr2026/liquidificador-electrolux-ebl1000-5-velocidades-1000w-cinza-4610avbr402/p/240468100/",
    s:["M38 4h40v7h-40zM42 62h34l6 24h-46z","M40 13h36l-4 47h-28zM80 18h12v30h-15l1-6h8v-18h-7z","M59 68a6 6 0 1 0 .1 0z"]},
-  {n:"Kit colcha casal box com 2 fronhas",d:"Renova o quarto gastando pouco. Várias estampas para escolher.",p:"A partir de R$ 49,99",c:"Shopee",r:"4,8",q:"1,1 mil",bg:"#ffd34d",l:"https://s.shopee.com.br/8poMRDLEy1",
+  {n:"Kit colcha casal box com 2 fronhas",d:"Renova o quarto gastando pouco. Várias estampas para escolher.",p:"A partir de R$ 49,99",c:"Shopee",r:"4,8",q:"1,1 mil",bg:"#ffd34d",l:"https://s.shopee.com.br/8poMRDLEy1",i:"https://down-bs-br.img.susercontent.com/br-11134201-820l7-mx1mklu5bpqa0c.webp",
    s:["M14 20h6v62h-6zM100 20h6v62h-6zM20 24h80v10h-80z","M24 38h34v14h-34zM62 38h34v14h-34z","M20 54h80v24q-5 5-10 0-5 5-10 0-5 5-10 0-5 5-10 0-5 5-10 0-5 5-10 0-5 5-10 0-5 5-10 0z"]},
   {n:"Protetor facial Anthelios Ultra Cover FPS 60",d:"Com cor e toque seco. Confira o seu tom antes de comprar.",p:"R$ 84,14",c:"No Pix, Magalu",r:"4,9",q:"410",bg:"#ffd34d",l:"https://www.magazinevoce.com.br/magazineofertasbr2026/protetor-solar-facial-com-cor-alta-cobertura-e-toque-seco-fps-60-la-roche-posay-anthelios-ultra-cover/p/bd46k93jdh/pf/psfc/",
    s:["M36 72h20v14h-20z","M28 14h36l-6 56h-24z","M38 30h16v12h-16zM90 18a13 13 0 1 0 .1 0zM88 4h4v9h-4zM88 49h4v9h-4zM67 29h8v4h-8zM105 29h8v4h-8z"]},
@@ -135,7 +135,7 @@ var OFERTAS=[
     a.innerHTML='<div class="arte" style="background:'+o.bg+'"><svg viewBox="0 0 120 90" width="150" height="112" aria-hidden="true"><path d="'+o.s[0]+'" fill="#1d1d1d"/><path d="'+o.s[1]+'" fill="#fff"/><path d="'+o.s[2]+'" fill="#d32f2f"/></svg></div>'+
       '<div class="corpo"><h3>'+o.n+'</h3><p>'+o.d+'</p><div class="valor"><b>'+(ok?o.p:'Veja o preço de hoje')+'</b><small>'+(ok?o.c:o.c.split(', ').pop())+'</small><small><strong>Nota '+o.r+'</strong> · '+o.q+' avaliações</small></div>'+
       '<a class="btn" href="'+o.l+'" target="_blank" rel="sponsored noopener" data-oferta="'+o.n+'" aria-label="Ver oferta: '+o.n+'">Ver oferta</a></div>';
-    box.appendChild(a);
+    box.appendChild(a);if(o.i){var f=new Image();f.alt=o.n;f.referrerPolicy='no-referrer';f.onload=function(){a.querySelector('.arte').replaceChildren(this);};f.src=o.i;}
   });
 })();
 /* ===== Para adicionar uma loja: copie um bloco, preencha e mude status para "aprovada".
