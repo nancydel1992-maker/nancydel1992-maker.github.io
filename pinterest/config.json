@@ -1,5 +1,5 @@
 {
-  "ativo": false,
+  "ativo": true,
   "por_dia": 4,
   "nota_minima": 4.8,
   "aviso_estoque": 10,
