@@ -1,0 +1,39 @@
+name: Ofertas do Pinterest
+on:
+  schedule:
+    - cron: "17 11 * * *" # 08:17 de Brasilia
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  issues: write
+concurrency: pinterest
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - id: gerar
+        run: python3 pinterest/gerar.py
+      - name: Salvar somente se houver novidade
+        run: |
+          git add ofertas pinterest/publicados.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Pinterest: ofertas do dia"
+          git push
+          gh api -X POST "repos/$GH_REPO/pages/builds"
+      - name: Avisar quando a fila estiver acabando
+        if: steps.gerar.outputs.baixo == 'sim'
+        env:
+          RESTA: ${{ steps.gerar.outputs.resta }}
+        run: |
+          if [ -z "$(gh issue list --state open --search 'Repor fila do Pinterest in:title' --json number --jq '.[].number')" ]; then
+            gh issue create --title "Repor fila do Pinterest" --body "Restam $RESTA produtos. Adicione novos em pinterest/fila.json."
+          fi
