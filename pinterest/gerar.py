@@ -74,7 +74,9 @@ def rodar(raiz, agora):
     hoje = agora.date().isoformat()
     livres = [p for p in fila if slug(p["titulo"]) not in feitos]
     if cfg["ativo"]:
-        novos = livres[:max(0, cfg["por_dia"] - sum(v[:10] == hoje for v in feitos.values()))]
+        # Sem "foto" o produto espera na fila; "exigir_foto": false no config.json volta ao cartao com logotipo.
+        prontos = [p for p in livres if p.get("foto") or not cfg.get("exigir_foto", True)]
+        novos = prontos[:max(0, cfg["por_dia"] - sum(v[:10] == hoje for v in feitos.values()))]
     else:
         novos = [p for p in livres if slug(p["titulo"]) == cfg["teste"]]
     for p in novos: feitos[slug(p["titulo"])] = agora.isoformat(timespec="seconds")
