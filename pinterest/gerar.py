@@ -73,9 +73,10 @@ def rodar(raiz, agora):
     validar(fila, cfg["nota_minima"])
     hoje = agora.date().isoformat()
     livres = [p for p in fila if slug(p["titulo"]) not in feitos]
+    # Sem "foto" o produto espera na fila e nao entra no feed; "exigir_foto": false no config.json volta ao cartao com logotipo.
+    pronto = lambda p: p.get("foto") or not cfg.get("exigir_foto", True)
     if cfg["ativo"]:
-        # Sem "foto" o produto espera na fila; "exigir_foto": false no config.json volta ao cartao com logotipo.
-        prontos = [p for p in livres if p.get("foto") or not cfg.get("exigir_foto", True)]
+        prontos = [p for p in livres if pronto(p)]
         novos = prontos[:max(0, cfg["por_dia"] - sum(v[:10] == hoje for v in feitos.values()))]
     else:
         novos = [p for p in livres if slug(p["titulo"]) == cfg["teste"]]
@@ -86,7 +87,7 @@ def rodar(raiz, agora):
     for s in feitos:
         if s in por: (of / (s + ".html")).write_text(pagina(por[s]), encoding="utf-8")
     for nome, arq in PASTAS.items():
-        itens = [(s, por[s], format_datetime(datetime.fromisoformat(v))) for s, v in sorted(feitos.items(), key=lambda k: k[1], reverse=True) if s in por and por[s]["pasta"] == nome]
+        itens = [(s, por[s], format_datetime(datetime.fromisoformat(v))) for s, v in sorted(feitos.items(), key=lambda k: k[1], reverse=True) if s in por and por[s]["pasta"] == nome and pronto(por[s])]
         (of / f"feed-{arq}.xml").write_text(feed(nome, itens[:200]), encoding="utf-8")
     return len(novos), len(livres) - len(novos), cfg
 
