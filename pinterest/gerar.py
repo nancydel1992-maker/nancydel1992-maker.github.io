@@ -8,14 +8,24 @@ from urllib.parse import quote
 
 SITE = "https://nancydel1992-maker.github.io"
 PASTAS = {"Casa e Decoração": "casa", "Ferramentas e Utilidades": "ferramentas", "Brinquedos e Jogos": "brinquedos"}
-LINK = re.compile(r"https://meli\.la/[A-Za-z0-9]+")
+LOJAS = {"Mercado Livre": ("no", re.compile(r"https://meli\.la/[A-Za-z0-9]+")),
+    "Shopee": ("na", re.compile(r"https://s\.shopee\.com\.br/[A-Za-z0-9]+")),
+    "AliExpress": ("no", re.compile(r"https://s\.click\.aliexpress\.com/e/_[A-Za-z0-9]+"))}
 AVISO = "Publicidade • Posso receber comissão pela compra."
 
 def slug(t):
     t = unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
+def loja(p):
+    return p.get("loja", "Mercado Livre")
+
+def onde(p):
+    return LOJAS[loja(p)][0] + " " + loja(p)
+
 def cartao(p):
+    # "foto": so foto real com uso autorizado; sai original, sem texto nem montagem.
+    if p.get("foto"): return p["foto"]
     q = lambda s: quote(s.replace(",", "%2C").replace("/", "%2F"), safe="-")
     return ("https://res.cloudinary.com/ld8ybbmo/image/fetch/c_fill,w_560,h_560/c_lpad,w_1080,h_1080,b_rgb:FDC010,g_north"
         "/l_text:Montserrat_56_bold_center:" + q(p["titulo"]) + ",co_rgb:141414,w_770,c_fit/fl_layer_apply,g_north,y_575"
@@ -29,7 +39,9 @@ def validar(fila, nota):
         s = slug(p["titulo"])
         if s in slugs or p["link"] in links: sys.exit("Produto repetido: " + p["titulo"])
         if p["pasta"] not in PASTAS: sys.exit("Pasta desconhecida: " + p["titulo"])
-        if not LINK.fullmatch(p["link"]): sys.exit("Link invalido: " + p["titulo"])
+        if loja(p) not in LOJAS: sys.exit("Loja desconhecida: " + p["titulo"])
+        if p.get("foto") and not p["foto"].startswith("https://"): sys.exit("Foto invalida: " + p["titulo"])
+        if not LOJAS[loja(p)][1].fullmatch(p["link"]): sys.exit("Link invalido: " + p["titulo"])
         if float(p["nota"]) < nota: sys.exit("Nota abaixo do minimo: " + p["titulo"])
         slugs.add(s); links.add(p["link"])
 
@@ -41,13 +53,13 @@ def pagina(p):
 <meta property="og:title" content="{t}"><meta property="og:description" content="{f}"><meta property="og:image" content="{img}">
 <style>body{{margin:0;font:18px/1.5 system-ui,sans-serif;background:#f4f4f4;color:#141414}}main{{max-width:560px;margin:auto;padding:24px 16px;background:#fff}}img{{width:100%;height:auto;border-radius:12px}}h1{{font-size:1.6rem;line-height:1.2}}.b{{display:block;padding:16px;text-align:center;background:#c62828;color:#fff;font-weight:700;border-radius:10px;text-decoration:none}}small{{color:#555}}</style></head>
 <body><main><img src="{img}" alt="{t}" width="1080" height="1080"><h1>{t}</h1><p>{f}.</p>
-<a class="b" href="{e(p["link"])}" rel="sponsored nofollow">Ver o preço de hoje no Mercado Livre</a>
+<a class="b" href="{e(p["link"])}" rel="sponsored nofollow">Ver o preço de hoje {onde(p)}</a>
 <p><small>Publicidade: link de afiliado. Posso receber comissão pela compra, sem custo extra para você. Confira preço, frete e disponibilidade para o seu CEP.</small></p>
 <p><a href="/lojas/">Ver todas as lojas</a></p></main></body></html>
 """
 
 def feed(nome, itens):
-    x = "".join(f"""<item><title>{e(p["titulo"])}</title><link>{SITE}/ofertas/{s}.html</link><guid isPermaLink="true">{SITE}/ofertas/{s}.html</guid><description>{e(p["frase"])}. Vendido no Mercado Livre. Confira preço, frete e disponibilidade para o seu CEP antes de comprar. {AVISO}</description><enclosure url="{e(cartao(p))}" length="0" type="image/jpeg"/><pubDate>{d}</pubDate></item>
+    x = "".join(f"""<item><title>{e(p["titulo"])}</title><link>{SITE}/ofertas/{s}.html</link><guid isPermaLink="true">{SITE}/ofertas/{s}.html</guid><description>{e(p["frase"])}. Vendido {onde(p)}. Confira preço, frete e disponibilidade para o seu CEP antes de comprar. {AVISO}</description><enclosure url="{e(cartao(p))}" length="0" type="image/jpeg"/><pubDate>{d}</pubDate></item>
 """ for s, p, d in itens)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Achadinhos: {e(nome)}</title><link>{SITE}/lojas/</link><description>Ofertas de {e(nome)}</description><language>pt-BR</language>
@@ -69,7 +81,7 @@ def rodar(raiz, agora):
     (d / "publicados.json").write_text(json.dumps(feitos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     of = raiz / "ofertas"; of.mkdir(exist_ok=True)
     por = {slug(p["titulo"]): p for p in fila}
-    for s in feitos: 
+    for s in feitos:
         if s in por: (of / (s + ".html")).write_text(pagina(por[s]), encoding="utf-8")
     for nome, arq in PASTAS.items():
         itens = [(s, por[s], format_datetime(datetime.fromisoformat(v))) for s, v in sorted(feitos.items(), key=lambda k: k[1], reverse=True) if s in por and por[s]["pasta"] == nome]
