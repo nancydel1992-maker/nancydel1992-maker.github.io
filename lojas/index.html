@@ -81,7 +81,7 @@ footer a{color:#444}
   <section class="destaques" aria-labelledby="t-ofertas">
     <h2 id="t-ofertas">Achadinhos que valem a olhada</h2>
     <p class="sub">Produtos com nota 4,8 ou mais, escolhidos um a um para a casa, a viagem e o cuidado pessoal.</p>
-    <p class="nota"><strong>Publicidade:</strong> links de afiliado. <span id="visto"></span> Fotos dos programas de afiliados das lojas; cores e estampas podem variar.</p>
+    <p class="nota"><strong>Publicidade:</strong> links de afiliado. <span id="visto"></span> Fotos dos programas de afiliados das lojas; cores e estampas podem variar. Algumas imagens são ilustrativas.</p>
     <div class="ofertas" id="ofertas"></div>
   </section>
   <h2 class="titulo-lojas">Prefere ir direto à loja?</h2>
@@ -105,6 +105,8 @@ footer a{color:#444}
 /* ===== Ofertas em destaque. Ao rever os preços, atualize VISTO (AAAA-MM-DD). Depois de 3 dias sem revisão, o preço some sozinho. ===== */
 var VISTO='2026-12-23';
 var OFERTAS=[
+  {n:"Forma de pudim antiaderente 24 cm",d:"Com furo central, para pudins e bolos. O modelo pode variar, pudim não incluso.",p:"",c:"Mercado Livre",r:"4,8",q:"",bg:"#fff",l:"https://meli.la/1jSnbvk",i:"https://res.cloudinary.com/ld8ybbmo/image/fetch/c_crop,w_1000,h_1000,x_12,y_330,g_north_west/c_scale,w_600/l_text:Montserrat_30_bold:Imagem%20ilustrativa,co_white,b_rgb:3a2416,bo_10px_solid_rgb:3a2416/fl_layer_apply,g_south_west,x_14,y_14/f_jpg,q_85/https://nancydel1992-maker.github.io/ofertas/img/Pudim%20de%20caramelo%20e%20forma%20Bundt.png"},
+  {n:"Kit caipirinha com coqueteleira, 12 peças",d:"Peças em inox para drinks em casa. Modelo e suporte podem variar, bebida não inclusa.",p:"",c:"Mercado Livre",r:"4,9",q:"",bg:"#fff",l:"https://meli.la/2gCxRfX",i:"https://res.cloudinary.com/ld8ybbmo/image/fetch/c_crop,w_1000,h_1000,x_12,y_150,g_north_west/c_scale,w_600/l_text:Montserrat_30_bold:Imagem%20ilustrativa,co_white,b_rgb:3a2416,bo_10px_solid_rgb:3a2416/fl_layer_apply,g_south_west,x_14,y_14/f_jpg,q_85/https://nancydel1992-maker.github.io/ofertas/img/Kit%20de%20Bar%20em%20Bambu%20com%20Cocktail%20de%20Lima.png"},
   {n:"Ventilador Mondial 30 cm VSP-30-B",d:"De mesa, para o quarto ou a sala. Confira a voltagem antes de comprar.",p:"",c:"Shopee",r:"4,9",q:"76,9 mil",bg:"#fff",l:"https://s.shopee.com.br/9fNUtRKywI",i:"https://down-bs-br.img.susercontent.com/br-11134207-820lg-mralqrfevhfp9f.webp"},
   {n:"Kit 2 óleos Elseve L'Oréal Paris 100 ml",d:"Óleo Extraordinário para nutrição e controle do frizz. São dois frascos.",p:"",c:"Shopee",r:"5,0",q:"29,4 mil",bg:"#fff",l:"https://s.shopee.com.br/3VmrYRVZkX",i:"https://down-bs-br.img.susercontent.com/br-11134207-820ly-mw64h30g6cchb9.webp"},
   {n:"Caixa térmica Termolar SUV 20 L azul",d:"Cabe até 26 latas de 350 ml. Para a praia, o parque ou o churrasco.",p:"",c:"Shopee",r:"4,8",q:"692",bg:"#fff",l:"https://s.shopee.com.br/1qedZ7mmbr",i:"https://down-bs-br.img.susercontent.com/sg-11134201-8258e-mx42civddtlr71.webp"},
@@ -147,7 +149,7 @@ var OFERTAS_ANTERIORES=[
   OFERTAS.forEach(function(o){
     var a=document.createElement('article');a.className='oferta';
     a.innerHTML='<div class="arte" style="background:'+o.bg+'"><svg viewBox="0 0 120 90" width="150" height="112" aria-hidden="true"><path d="'+o.s[0]+'" fill="#1d1d1d"/><path d="'+o.s[1]+'" fill="#fff"/><path d="'+o.s[2]+'" fill="#d32f2f"/></svg></div>'+
-      '<div class="corpo"><h3>'+o.n+'</h3><p>'+o.d+'</p><div class="valor"><b>'+(ok?o.p:'Veja o preço de hoje')+'</b><small>'+(ok?o.c:o.c.split(', ').pop())+'</small><small><strong>Nota '+o.r+'</strong> · '+o.q+' avaliações</small></div>'+
+      '<div class="corpo"><h3>'+o.n+'</h3><p>'+o.d+'</p><div class="valor"><b>'+(ok?o.p:'Veja o preço de hoje')+'</b><small>'+(ok?o.c:o.c.split(', ').pop())+'</small><small><strong>Nota '+o.r+'</strong>'+(o.q?' · '+o.q+' avaliações':'')+'</small></div>'+
       '<a class="btn" href="'+o.l+'" target="_blank" rel="sponsored noopener" data-oferta="'+o.n+'" aria-label="Ver oferta: '+o.n+'">Ver oferta</a></div>';
     box.appendChild(a);if(o.i){var f=new Image();f.alt=o.n;f.referrerPolicy='no-referrer';f.onload=function(){a.querySelector('.arte').replaceChildren(this);};f.src=o.i;}
   });
