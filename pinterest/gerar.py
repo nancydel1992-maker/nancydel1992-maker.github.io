@@ -76,7 +76,7 @@ def rodar(raiz, agora):
     # Sem "foto" o produto espera na fila e nao entra no feed; "exigir_foto": false no config.json volta ao cartao com logotipo.
     pronto = lambda p: p.get("foto") or not cfg.get("exigir_foto", True)
     if cfg["ativo"]:
-        prontos = [p for p in livres if pronto(p)]
+        prontos = [p for p in livres if pronto(p) and "susercontent" not in p.get("foto", "")]
         novos = prontos[:max(0, cfg["por_dia"] - sum(v[:10] == hoje for v in feitos.values()))]
     else:
         novos = [p for p in livres if slug(p["titulo"]) == cfg["teste"]]
