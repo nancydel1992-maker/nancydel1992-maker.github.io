@@ -84,6 +84,18 @@ footer a{color:#444}
   <div><a class="ir-lojas" href="#t-lojas">Ver as 10 lojas ↓</a></div>
 </header>
 <main>
+  <!-- VISTO NO VÍDEO (01/01/2027): para trocar o produto, mude só VIDEO_LINK no fim da página. -->
+  <section id="video" hidden aria-labelledby="t-video" style="background:#fff;border:3px solid var(--vermelho);border-radius:18px;padding:14px;margin-bottom:24px;box-shadow:0 2px 10px rgba(0,0,0,.07)">
+    <div style="display:flex;gap:14px;align-items:center">
+      <img id="video-foto" alt="" width="120" height="120" style="width:120px;height:120px;border-radius:12px;object-fit:cover;flex-shrink:0">
+      <div>
+        <span style="display:inline-block;background:var(--vermelho);color:#fff;font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:999px;margin-bottom:6px">Visto no vídeo</span>
+        <h2 id="t-video" style="font-size:1.15rem;line-height:1.25"></h2>
+        <p id="video-loja" style="font-size:.86rem;color:#444;margin-top:4px"></p>
+      </div>
+    </div>
+    <a id="video-btn" class="btn" target="_blank" rel="noopener sponsored" style="margin-top:12px"></a>
+  </section>
   <!-- Produto próprio: cadernos Hora de Colorir (28/12/2026). Se o preço mudar no Hotmart, atualize aqui. -->
   <section id="cadernos" aria-labelledby="t-cadernos" style="background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;flex-wrap:wrap;margin-bottom:32px">
     <div style="flex:1 1 260px;background:#FFC928;display:flex;align-items:center;justify-content:center;padding:14px">
@@ -264,6 +276,20 @@ var LOJAS = [
       (l.extras&&l.extras.length?'<div class="extras">'+l.extras.filter(function(e){return e.u.indexOf('https://')===0;}).map(function(e){return '<a href="'+e.u+'" target="_blank" rel="sponsored noopener">'+e.t+'</a>';}).join('')+'</div>':'');
     box.appendChild(c);
   });
+})();
+</script>
+<script>
+/* Produto do vídeo mais recente: cole aqui o final do link (l) de um item da lista OFERTAS. */
+var VIDEO_LINK='3g6FptTVCj';
+(function(){
+  var o=OFERTAS.filter(function(x){return x.l.split('/').pop()===VIDEO_LINK})[0];
+  if(!o)return;
+  var g=function(i){return document.getElementById(i)};
+  g('t-video').textContent=o.n;
+  g('video-loja').textContent='Nota '+o.r+' na '+o.c+' · Link de afiliado';
+  g('video-foto').src=o.i;g('video-foto').alt=o.n+' (imagem ilustrativa)';
+  g('video-btn').href=o.l;g('video-btn').textContent='Ver na '+o.c;
+  g('video').hidden=false;
 })();
 </script>
 </body>
